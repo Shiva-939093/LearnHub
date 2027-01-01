@@ -40,6 +40,8 @@ export const remove = wrap(async (req, res) => {
 });
 export const submit = wrap(async (req, res) => {
   const c = await owned(req, req.params.id);
+  if (c.status !== 'draft' && c.status !== 'rejected') fail(400, 'Only draft or rejected courses can be submitted');
+  if (!(await Lesson.countDocuments({ course: c._id }))) fail(400, 'Add at least one lesson first');
   c.status = 'pending';
   res.json(await c.save());
 });

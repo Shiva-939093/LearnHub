@@ -8,6 +8,7 @@ const signIn = (res, u) => res.cookie('token', jwt.sign({ id: u._id }, process.e
 export const register = wrap(async (req, res) => {
   const { name, email, password, role } = req.body;
   if (!name || !email || typeof password !== 'string' || password.length < 8) fail(400, 'Name, email and an 8+ character password are required');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(400, 'Invalid email address');
   signIn(res, await User.create({ name, email, password: await bcrypt.hash(password, 10), role: role === 'instructor' ? 'instructor' : 'student' }));
 });
 export const login = wrap(async (req, res) => {
