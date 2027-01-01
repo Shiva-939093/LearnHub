@@ -1,0 +1,13 @@
+:root{--ink:#14213d;--paper:#f7f9fc;--accent:#1d5fd1;--line:#d5ddea;font:16px/1.6 system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink)}
+nav{display:flex;gap:1rem;align-items:center;padding:.8rem 5vw;border-bottom:3px solid var(--ink)}
+.brand{margin-right:auto;font-weight:800;font-size:1.3rem}
+main{max-width:52rem;margin:auto;padding:1.5rem 5vw}
+a{color:var(--accent)}
+.list{list-style:none;padding:0}.list li{padding:1rem 0;border-bottom:1px solid var(--line)}
+form{display:grid;gap:.6rem;max-width:28rem;margin:1rem 0}
+input,select,textarea{font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:4px}
+fieldset label{display:block}
+button{font:inherit;padding:.45rem 1rem;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:4px;cursor:pointer;justify-self:start}
+button.plain{background:none;color:var(--accent)}
+progress{width:12rem}
