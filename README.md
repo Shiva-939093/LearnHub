@@ -160,7 +160,7 @@ flowchart TD
 - **Notification** – recipient, title, message and read status.
 - **Certificate** – student/course references and unique certificate ID.
 
-Course sections and lessons are separate collections because instructors need to independently create, edit, delete and because instructors add them independently. Quiz questions are embedded because they are normally read and managed with their quiz. Enrollment is its own collection because it stores the relationship and progress state.
+Course sections and lessons are separate collections because instructors add them independently. Quiz questions are embedded because they are normally read and managed with their quiz. Enrollment is its own collection because it stores the relationship and progress state.
 
 ## 8. API overview
 
