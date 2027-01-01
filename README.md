@@ -311,10 +311,9 @@ Set the deployed frontend origin in `CLIENT_URL`. Configure HTTPS and secure coo
 ## Screenshots
 
 ### Student progress
-![Student progress](screenshots/student.png)
-
+![Student progress](student.png)
 ### Instructor dashboard
-![Instructor dashboard](screenshots/instructor.png)
+![Instructor dashboard](instructor.png)
 
 ## AI development experience with Code0
 
