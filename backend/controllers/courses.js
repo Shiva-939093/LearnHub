@@ -16,7 +16,7 @@ export const detail = wrap(async (req, res) => {
   const c = await Course.findById(req.params.id);
   const u = await viewer(req);
   const manager = u && c && (u.role === 'admin' || c.instructor.equals(u._id));
-  const enrolled = u && await Enrollment.findOne({ student: u._id, course: c._id });
+  const enrolled = u && c && await Enrollment.findOne({ student: u._id, course: c._id });
   if (!c || (c.status !== 'published' && !(enrolled || manager))) fail(404, 'Course not found');
   const [sections, lessons, quizzes, reviews] = await Promise.all([
     Section.find({ course: c._id }).sort('order'), Lesson.find({ course: c._id }).lean(),
