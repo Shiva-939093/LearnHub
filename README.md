@@ -319,7 +319,7 @@ Set the deployed frontend origin in `CLIENT_URL`. Configure HTTPS and secure coo
 
 I used the Code0 VS Code extension to understand the project, fix bugs and add validation. I reviewed its changes, as its own checks covered syntax, not app behaviour.
 
-![Code0 changes](screenshots/code0.png)
+![Code0 changes](code0.png)
 
 ### Task 1: Understanding the application
 - How Code0 helped: explained the project's features and folder structure.
