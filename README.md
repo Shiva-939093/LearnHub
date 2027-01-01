@@ -2,7 +2,7 @@
 
 LearnHub is a full-stack learning management system built with React, Vite, Redux Toolkit, React Router, Axios, Node.js, Express, MongoDB and Mongoose.
 
-It includes role-aware authentication (Student, Instructor, Admin), course creation and approval, enrollment, lesson progress, quizzes, reviews, notifications, certificates, seed data, and a responsive starter dashboard.
+It includes role-aware authentication (Student, Instructor, Admin), course creation and approval, enrollment, lesson progress, quizzes, reviews, certificates, seed data, and a responsive starter dashboard.
 
 > **Honest implementation note:** This is a runnable portfolio MVP, not a production-certified Udemy clone. Core workflows are implemented. Cloudinary, Nodemailer, production payment processing, comprehensive PDF certificate rendering, and exhaustive automated test coverage are integration points / future work. Paid courses use a clearly labelled demo checkout and are not marked paid.
 
@@ -160,7 +160,7 @@ flowchart TD
 - **Notification** – recipient, title, message and read status.
 - **Certificate** – student/course references and unique certificate ID.
 
-Course sections and lessons are separate collections because instructors need to independently create, edit, delete and reorder them. Quiz questions are embedded because they are normally read and managed with their quiz. Enrollment is its own collection because it stores the relationship and progress state.
+Course sections and lessons are separate collections because instructors need to independently create, edit, delete and because instructors add them independently. Quiz questions are embedded because they are normally read and managed with their quiz. Enrollment is its own collection because it stores the relationship and progress state.
 
 ## 8. API overview
 
@@ -308,4 +308,31 @@ Set the deployed frontend origin in `CLIENT_URL`. Configure HTTPS and secure coo
 - License: **MIT** (add a LICENSE file if you choose to distribute under MIT)
 
 ---
-Built as an educational portfolio project. Review and understand the code before presenting it as your own work.
+## Screenshots
+
+### Student progress
+![Student progress](screenshots/student.png)
+
+### Instructor dashboard
+![Instructor dashboard](screenshots/instructor.png)
+
+## AI development experience with Code0
+
+I used the Code0 VS Code extension to understand the project, fix bugs and add validation. I reviewed its changes, as its own checks covered syntax, not app behaviour.
+
+![Code0 changes](screenshots/code0.png)
+
+### Task 1: Understanding the application
+- How Code0 helped: explained the project's features and folder structure.
+- What I verified: ran the app and logged in with the demo accounts.
+- Outcome: a clear picture of the frontend and backend layout.
+
+### Task 2: Student access bug
+- How Code0 helped: changed the course access check so enrolled students can open a course that is back in draft.
+- What I verified: opened the course as a student. I then added a missing check so a nonexistent course returns 404.
+- Outcome: fix committed.
+
+### Task 3: Validation
+- How Code0 helped: added email format validation and course submission rules.
+- What I verified: an invalid email was rejected, and a course with no lessons stayed in draft.
+- Outcome: fix committed.
